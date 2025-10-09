@@ -9,7 +9,7 @@ body {
 header {
     display: flex; 
     justify-content: space-between; 
-    align-items: center; /* Tambahan yang bagus, memusatkan vertikal */
+    align-items: center; 
     padding: 15px 5%;
     background-color: white;
     border-bottom: 1px solid #eee;
@@ -17,7 +17,7 @@ header {
 
 header nav ul {
     list-style: none;
-    display: flex; /* Kunci untuk horizontal */
+    display: flex;
     margin: 0;
     padding: 0;
     gap: 25px; 
@@ -33,27 +33,25 @@ header nav a {
 #headquarter {
     text-align: center;
     padding: 40px 0;
-    background-color: white; /* Asumsi latar belakang putih */
+    background-color: white;
 }
 
 #headquarter .locations {
-    /* Menggunakan Flexbox untuk tata letak Horizontal */
     display: flex; 
-    justify-content: center; /* Pusatkan di tengah */
-    gap: 50px; /* Jarak antar kota */
+    justify-content: center;
+    gap: 50px;
     margin-top: 30px;
 }
 
 .city {
-    /* Pusatkan teks nama kota di bawah lingkaran */
     text-align: center;
 }
 
 .city .circle {
     width: 120px;
     height: 120px;
-    border-radius: 50%; /* Membuat bentuk lingkaran */
-    border: 2px solid #333; /* Garis tepi lingkaran */
+    border-radius: 50%;
+    border: 2px solid #333;
     margin-bottom: 10px;
 }
 
@@ -61,18 +59,12 @@ header nav a {
 /* Styling Wadah Utama Formulir (Untuk Layout 2 Kolom) */
 #message-us {
     padding: 40px 5%;
-    /* Gunakan Flexbox untuk membuat form dan output berdampingan */
     display: flex;
-    gap: 30px; /* Jarak antara form dan output */
+    gap: 30px;
     justify-content: space-around;
 }
 
-#message-us h2 {
-    width: 100%; /* Agar judul H2 mengambil lebar penuh di atas form */
-}
-
 #message-us form {
-    /* Tetapkan lebar agar sejajar dengan kotak output */
     max-width: 450px; 
     flex-grow: 1; 
     padding: 20px;
@@ -84,10 +76,10 @@ header nav a {
 #message-us input[type="text"], 
 #message-us input[type="date"], 
 #message-us textarea {
-    display: block; /* Agar setiap elemen mengambil baris baru */
+    display: block; 
     width: 100%; 
     margin-bottom: 10px;
-    box-sizing: border-box; /* Penting agar padding/border tidak menambah lebar */
+    box-sizing: border-box;
 }
 
 /* Styling Tombol Submit */
@@ -104,33 +96,15 @@ header nav a {
     max-width: 450px;
     flex-grow: 1;
     padding: 20px;
-    border: 1px solid #009688; /* Styling untuk hasil output */
+    border: 1px solid #009688;
 }
 
 
 /* =================================================== */
-/* Titik Kunci: Membuat Desain Responsif (Langkah 6) */
+/* TITIK KUNCI: Membuat Desain Responsif (Langkah 6) */
 /* =================================================== */
 
 @media (max-width: 768px) {
-    /* Aturan yang hanya berlaku untuk layar ponsel dan tablet */
-/* =================================================== */
-/* Titik Kunci: Membuat Desain Responsif (Langkah 6) */
-/* =================================================== */
-
-    /* Tambahkan aturan untuk membuat Form & Output menjadi vertikal di ponsel */
-    #message-us {
-        flex-direction: column; /* Mengubah tata letak Form & Output menjadi kolom vertikal */
-        align-items: center; /* Memusatkan di tengah */
-    }
-    
-    /* Pastikan Form dan Output mengambil lebar penuh */
-    #message-us form, #form-output {
-        max-width: 90%; /* Menggunakan lebar yang lebih besar */
-        width: 100%;
-    }
-}
-    
     /* Navigasi: Tampilkan link secara vertikal (kolom) di layar kecil */
     header nav ul {
         flex-direction: column;
@@ -141,6 +115,18 @@ header nav a {
     #headquarter .locations {
         flex-direction: column;
         align-items: center;
+    }
+    
+    /* Aturan untuk membuat Form & Output menjadi vertikal di ponsel */
+    #message-us {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    /* Pastikan Form dan Output mengambil lebar penuh */
+    #message-us form, #form-output {
+        max-width: 90%;
+        width: 100%;
     }
     
     /* Atur padding dan margin agar lebih pas di layar sempit */
