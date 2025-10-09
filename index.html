@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
+    <title>My Portfolio - Final</title>
     <link rel="stylesheet" href="css/style.css"> 
 </head>
 <body>
+    
     <header>
         <nav>
             <h1>My Website</h1>
@@ -30,12 +31,42 @@
     <section id="headquarter">
         <h2>Our Headquarter</h2>
         <div class="locations">
+            <div class="city">
+                <div class="circle"></div>
+                <p>Jakarta</p>
             </div>
+            <div class="city">
+                <div class="circle"></div>
+                <p>Bandung</p>
+            </div>
+            <div class="city">
+                <div class="circle"></div>
+                <p>Surabaya</p>
+            </div>
+        </div>
     </section>
 
     <section id="message-us">
         <h2>Message Us</h2>
+        
         <form id="contact-form">
+            
+            <label for="nama">Nama</label>
+            <input type="text" id="nama" name="Nama" required> 
+            
+            <label for="tanggal">Tempat Lahir</label>
+            <input type="date" id="tanggal" name="TanggalLahir" required>
+            
+            <p>Jenis Kelamin</p>
+            <input type="radio" id="laki" name="JenisKelamin" value="Laki-Laki" checked>
+            <label for="laki">Laki-Laki</label>
+            
+            <input type="radio" id="perempuan" name="JenisKelamin" value="Perempuan">
+            <label for="perempuan">Perempuan</label>
+
+            <label for="pesan">Pesan</label>
+            <textarea id="pesan" name="Pesan" required></textarea>
+            
             <button type="submit">Submit</button>
 
             <div id="form-output"></div>
