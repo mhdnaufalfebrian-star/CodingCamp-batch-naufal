@@ -3,6 +3,7 @@ body {
     font-family: sans-serif;
     margin: 0;
     padding: 0;
+    background-color: #f4f4f4; /* Tambahkan sedikit latar belakang abu-abu */
 }
 
 /* Styling Navigasi */
@@ -10,9 +11,9 @@ header {
     display: flex; 
     justify-content: space-between; 
     align-items: center; 
-    padding: 15px 5%;
+    padding: 10px 5%; /* Sedikit dikurangi */
     background-color: white;
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid #ccc; /* Pertegas border */
 }
 
 header nav ul {
@@ -34,6 +35,7 @@ header nav a {
     text-align: center;
     padding: 40px 0;
     background-color: white;
+    margin-bottom: 20px; /* Tambahkan ruang bawah */
 }
 
 #headquarter .locations {
@@ -55,31 +57,53 @@ header nav a {
     margin-bottom: 10px;
 }
 
-
 /* Styling Wadah Utama Formulir (Untuk Layout 2 Kolom) */
 #message-us {
     padding: 40px 5%;
+    background-color: white;
+    margin-bottom: 20px;
+    
+    /* Gunakan Flexbox untuk membuat form dan output berdampingan */
     display: flex;
     gap: 30px;
     justify-content: space-around;
+    align-items: flex-start; /* Penting: Mulai dari atas */
 }
 
 #message-us form {
+    /* Tetapkan lebar agar sejajar dengan kotak output */
     max-width: 450px; 
     flex-grow: 1; 
-    padding: 20px;
-    border: 1px solid #ccc;
+    padding: 10px; /* Kurangi padding karena formnya sudah diapit kotak */
+    border: none; /* Hapus border 1px solid #ccc dari form itu sendiri */
 }
 
-/* Styling Input Formulir */
-#message-us label, 
+/* Styling Input Formulir untuk Penjajaran Horizontal (Kunci utama) */
+#message-us label {
+    display: inline-block; /* Agar label bisa berada di baris yang sama */
+    width: 120px; /* Beri lebar tetap pada label agar input sejajar */
+    margin-right: 10px;
+    text-align: left;
+    margin-bottom: 10px;
+    vertical-align: top;
+}
+
 #message-us input[type="text"], 
 #message-us input[type="date"], 
 #message-us textarea {
-    display: block; 
-    width: 100%; 
-    margin-bottom: 10px;
+    display: inline-block; /* Agar bisa diletakkan di samping label */
+    width: 250px; /* Lebar Input Disesuaikan */
     box-sizing: border-box;
+    vertical-align: top;
+}
+
+/* Styling Radio Button */
+#message-us p {
+    display: inline-block; /* Agar 'Jenis Kelamin' sejajar dengan input */
+    width: 120px;
+    margin-right: 10px;
+    text-align: left;
+    vertical-align: top;
 }
 
 /* Styling Tombol Submit */
@@ -89,14 +113,16 @@ header nav a {
     color: white;
     border: none;
     cursor: pointer;
+    margin-left: 130px; /* Geser tombol agar sejajar dengan input */
 }
 
 /* Styling Kotak Output JS (Hasil yang Ditampilkan) */
 #form-output {
     max-width: 450px;
     flex-grow: 1;
-    padding: 20px;
-    border: 1px solid #009688;
+    padding: 15px; /* Kurangi padding */
+    border: 1px solid #333; /* Border disamakan dengan warna teks */
+    background-color: #f9f9f9;
 }
 
 
@@ -105,18 +131,6 @@ header nav a {
 /* =================================================== */
 
 @media (max-width: 768px) {
-    /* Navigasi: Tampilkan link secara vertikal (kolom) di layar kecil */
-    header nav ul {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    /* Headquarter: Ubah tata letak lokasi menjadi vertikal */
-    #headquarter .locations {
-        flex-direction: column;
-        align-items: center;
-    }
-    
     /* Aturan untuk membuat Form & Output menjadi vertikal di ponsel */
     #message-us {
         flex-direction: column;
@@ -129,8 +143,37 @@ header nav a {
         width: 100%;
     }
     
+    /* Navigasi: Tampilkan link secara vertikal (kolom) di layar kecil */
+    header nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    /* Headquarter: Ubah tata letak lokasi menjadi vertikal */
+    #headquarter .locations {
+        flex-direction: column;
+        align-items: center;
+    }
+    
     /* Atur padding dan margin agar lebih pas di layar sempit */
     section {
         padding: 10px 5%; 
+    }
+    
+    /* Di layar kecil, Label tidak perlu berjejer horizontal dengan Input */
+    #message-us label {
+        display: block; /* Kembalikan ke baris baru */
+        width: 100%;
+        text-align: left;
+    }
+    
+    #message-us input[type="text"], 
+    #message-us input[type="date"], 
+    #message-us textarea {
+        width: 100%; /* Lebar penuh */
+    }
+    
+    #message-us button[type="submit"] {
+        margin-left: 0; /* Kembalikan margin ke nol */
     }
 }
